@@ -1,0 +1,15 @@
+http://localhost:5000/api/users?page=3&results=4
+
+### Create user
+
+POST http://localhost:5000/api/users
+Content-Type: application/json
+
+{
+  "first_name": "Ivan",
+  "last_name": "Gonta",
+  "email": "Gonta@test.test",
+  "tel": "+380633456796"
+}
+### Get users
+GET http://localhost:5000/api/users?page=2&results=5

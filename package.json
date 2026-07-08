@@ -1,0 +1,21 @@
+{
+  "name": "pg_learn",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node .",
+    "dev": "nodemon ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14",
+    "pg": "^8.22.0",
+    "prettier": "^3.9.1",
+    "yup": "^1.7.1"
+  }
+}

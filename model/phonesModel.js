@@ -2,7 +2,8 @@ import pool from "../db/connection.js";
 
 export class Phone {
   static async create({ brand, model, price, color, date_of_production }) {
-    const insertQuery = `
+    try {
+      const insertQuery = `
         INSERT INTO phones (
             brand,
             model,
@@ -14,15 +15,19 @@ export class Phone {
         RETURNING *
     `;
 
-    const result = await pool.query(insertQuery, [
-      brand,
-      model,
-      price,
-      color,
-      date_of_production,
-    ]);
+      const result = await pool.query(insertQuery, [
+        brand,
+        model,
+        price,
+        color,
+        date_of_production,
+      ]);
 
-    return result.rows[0];
+      return result.rows[0];
+    } catch (err) {
+      console.log(err);
+      throw err;
+    }
   }
   static async getAll({ limit, offset }) {
     try {
